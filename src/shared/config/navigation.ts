@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
-import { Archive, LayoutDashboard, Package, ReceiptText, Settings, Shield, ShieldUser, SquareStack, TicketPercent, Users } from 'lucide-react'
+import { Archive, LayoutDashboard, Mail, Package, ReceiptText, Settings, Shield, ShieldUser, SquareStack, TicketPercent, Users } from 'lucide-react'
 import type { AdminPermission } from '../auth/accessControl'
 
 export interface NavItem {
@@ -19,5 +19,6 @@ export const navItems: NavItem[] = [
   { label: 'Roles', to: '/roles', icon: Shield, requiredPermission: 'roles:read' },
   { label: 'Coupons', to: '/coupons', icon: TicketPercent, requiredPermission: 'coupons:read' },
   { label: 'Blogs', to: '/blogs', icon: Archive, requiredPermission: 'blogs:read' },
+  { label: 'Email Templates', to: '/email-templates', icon: Mail, requiredPermission: 'email_templates:read' },
   { label: 'Settings', to: '/settings', icon: Settings, requiredPermission: 'settings:read' },
 ]

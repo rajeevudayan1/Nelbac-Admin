@@ -119,6 +119,17 @@ export interface User {
   created_at: string
 }
 
+/**
+ * Shape returned by GET /auth/me. This is the authoritative source for the
+ * current user's identity and permissions — permissions are no longer carried
+ * in the JWT, so never decode the token for them.
+ */
+export interface CurrentUser extends User {
+  role: string | null
+  is_superuser: boolean
+  permissions: string[]
+}
+
 export interface Role {
   id: number
   name: string
@@ -170,4 +181,16 @@ export interface Coupon {
   is_active: boolean
   usage_count: number
   created_at: string
+}
+
+export interface EmailTemplate {
+  id: number
+  template_key: string
+  name: string
+  description?: string | null
+  subject: string
+  body_html: string
+  is_active: boolean
+  created_at: string
+  updated_at: string
 }

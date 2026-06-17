@@ -1,11 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
-import { getMyProfile } from '../../services/api/auth.api'
+import { getCurrentUser } from '../../services/api/auth.api'
 
 export function Topbar() {
   const { data } = useQuery({
     queryKey: ['me'],
-    queryFn: getMyProfile,
+    queryFn: getCurrentUser,
   })
+
+  const roleLabel = data?.is_superuser ? 'Super Admin' : data?.role ?? null
 
   return (
     <header className="topbar">
@@ -16,7 +18,7 @@ export function Topbar() {
 
       <div className="profile-chip">
         <strong>{data?.full_name || data?.username || 'Admin'}</strong>
-        <span>{data?.email ?? 'Not signed in'}</span>
+        <span>{roleLabel ? `${roleLabel} · ${data?.email ?? ''}` : data?.email ?? 'Not signed in'}</span>
       </div>
     </header>
   )

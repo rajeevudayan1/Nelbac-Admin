@@ -3,7 +3,10 @@ import type { ReactElement } from 'react'
 import { LoginPage } from '../features/auth/pages/LoginPage'
 import { type AdminPermission } from '../shared/auth/accessControl'
 import { BlogCreatePage } from '../features/blogs/pages/BlogCreatePage'
+import { BlogEditPage } from '../features/blogs/pages/BlogEditPage'
 import { BlogListPage } from '../features/blogs/pages/BlogListPage'
+import { EmailTemplatesPage } from '../features/emailTemplates/pages/EmailTemplatesPage'
+import { EmailTemplateEditPage } from '../features/emailTemplates/pages/EmailTemplateEditPage'
 import { AccessDeniedPage } from '../features/common/pages/AccessDeniedPage'
 import { CategoriesPage } from '../features/categories/pages/CategoriesPage'
 import { NotFoundPage } from '../features/common/pages/NotFoundPage'
@@ -72,6 +75,9 @@ export const appRouter = createBrowserRouter([
           { path: '/coupons', element: <RequirePermission permission="coupons:read"><CouponsPage /></RequirePermission> },
           { path: '/blogs', element: <RequirePermission permission="blogs:read"><BlogListPage /></RequirePermission> },
           { path: '/blogs/create', element: <RequirePermission permission="blogs:write"><BlogCreatePage /></RequirePermission> },
+          { path: '/blogs/:blogId/edit', element: <RequirePermission permission="blogs:write"><BlogEditPage /></RequirePermission> },
+          { path: '/email-templates', element: <RequirePermission permission="email_templates:read"><EmailTemplatesPage /></RequirePermission> },
+          { path: '/email-templates/:templateKey/edit', element: <RequirePermission permission="email_templates:write"><EmailTemplateEditPage /></RequirePermission> },
           { path: '/roles', element: <RequirePermission permission="roles:read"><RolesPage /></RequirePermission> },
           { path: '/settings', element: <RequirePermission permission="settings:read"><SettingsPage /></RequirePermission> },
         ],

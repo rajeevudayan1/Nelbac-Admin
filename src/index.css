@@ -1299,6 +1299,17 @@ th {
   font-size: 0.86rem;
 }
 
+.info-banner {
+  margin-bottom: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: rgba(47, 141, 255, 0.12);
+  border: 1px solid rgba(47, 141, 255, 0.3);
+  color: #1d4ed8;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
 .muted-text {
   margin-top: 0.55rem;
   color: #6b7280;
