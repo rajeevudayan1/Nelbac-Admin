@@ -100,6 +100,35 @@ export interface Order {
   updated_at: string
 }
 
+export interface AdminOrderItemInput {
+  product_id: number
+  quantity: number
+}
+
+export interface AdminOrderShippingAddress {
+  full_name: string
+  phone: string
+  address_line1: string
+  address_line2?: string
+  city: string
+  state: string
+  postal_code: string
+  country?: string
+}
+
+export interface AdminOrderCreatePayload {
+  user_id: number
+  items: AdminOrderItemInput[]
+  shipping_address: AdminOrderShippingAddress
+  payment_method: string
+  shipping_method?: string
+  coupon_code?: string
+  customer_notes?: string
+  admin_notes?: string
+  status?: Order['status']
+  payment_status?: Order['payment_status']
+}
+
 export interface OrderStats {
   total_orders: number
   total_revenue: number

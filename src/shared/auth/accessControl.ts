@@ -7,6 +7,7 @@ export type AdminPermission =
   | 'categories:read'
   | 'categories:write'
   | 'orders:read'
+  | 'orders:write'
   | 'users:read'
   | 'users:write'
   | 'coupons:read'

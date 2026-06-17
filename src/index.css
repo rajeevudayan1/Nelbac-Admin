@@ -1299,6 +1299,94 @@ th {
   font-size: 0.86rem;
 }
 
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.order-form .info-card h3 {
+  margin-top: 0;
+}
+
+.order-form textarea,
+.order-form .form-grid input,
+.order-form .form-grid select {
+  width: 100%;
+}
+
+.order-form textarea {
+  margin-top: 0.6rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.search-results {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.search-results li + li {
+  border-top: 1px solid var(--line);
+}
+
+.search-result-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.search-result-row:hover {
+  background: rgba(47, 141, 255, 0.08);
+}
+
+.order-items-table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.order-items-table th,
+.order-items-table td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.qty-input {
+  width: 4.5rem;
+}
+
+.order-subtotal {
+  margin-top: 0.75rem;
+  font-size: 0.92rem;
+}
+
 .info-banner {
   margin-bottom: 0.9rem;
   padding: 0.6rem 0.8rem;
