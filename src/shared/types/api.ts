@@ -100,6 +100,35 @@ export interface Order {
   updated_at: string
 }
 
+export interface AdminOrderItemInput {
+  product_id: number
+  quantity: number
+}
+
+export interface AdminOrderShippingAddress {
+  full_name: string
+  phone: string
+  address_line1: string
+  address_line2?: string
+  city: string
+  state: string
+  postal_code: string
+  country?: string
+}
+
+export interface AdminOrderCreatePayload {
+  user_id: number
+  items: AdminOrderItemInput[]
+  shipping_address: AdminOrderShippingAddress
+  payment_method: string
+  shipping_method?: string
+  coupon_code?: string
+  customer_notes?: string
+  admin_notes?: string
+  status?: Order['status']
+  payment_status?: Order['payment_status']
+}
+
 export interface OrderStats {
   total_orders: number
   total_revenue: number
@@ -117,6 +146,17 @@ export interface User {
   is_verified: boolean
   role_id?: number | null
   created_at: string
+}
+
+/**
+ * Shape returned by GET /auth/me. This is the authoritative source for the
+ * current user's identity and permissions — permissions are no longer carried
+ * in the JWT, so never decode the token for them.
+ */
+export interface CurrentUser extends User {
+  role: string | null
+  is_superuser: boolean
+  permissions: string[]
 }
 
 export interface Role {
@@ -170,4 +210,50 @@ export interface Coupon {
   is_active: boolean
   usage_count: number
   created_at: string
+}
+
+export interface DeliveryPincode {
+  id: number
+  pincode: string
+  city: string
+  state: string
+  country: string
+  region?: string | null
+  is_active: boolean
+  is_cod_available: boolean
+  estimated_delivery_days: number
+  delivery_charge: number
+  free_delivery_threshold?: number | null
+  notes?: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface DeliveryPincodeCreatePayload {
+  pincode: string
+  city: string
+  state: string
+  country?: string
+  region?: string | null
+  is_active?: boolean
+  is_cod_available?: boolean
+  estimated_delivery_days?: number
+  delivery_charge?: number
+  free_delivery_threshold?: number | null
+  notes?: string | null
+}
+
+// pincode itself cannot be changed on update
+export type DeliveryPincodeUpdatePayload = Partial<Omit<DeliveryPincodeCreatePayload, 'pincode'>>
+
+export interface EmailTemplate {
+  id: number
+  template_key: string
+  name: string
+  description?: string | null
+  subject: string
+  body_html: string
+  is_active: boolean
+  created_at: string
+  updated_at: string
 }

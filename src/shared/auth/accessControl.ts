@@ -1,4 +1,4 @@
-import type { User } from '../types/api'
+import type { CurrentUser } from '../types/api'
 
 export type AdminPermission =
   | 'dashboard:read'
@@ -7,6 +7,9 @@ export type AdminPermission =
   | 'categories:read'
   | 'categories:write'
   | 'orders:read'
+  | 'orders:write'
+  | 'delivery:read'
+  | 'delivery:write'
   | 'users:read'
   | 'users:write'
   | 'coupons:read'
@@ -16,40 +19,60 @@ export type AdminPermission =
   | 'roles:read'
   | 'roles:write'
   | 'settings:read'
+  | 'email_templates:read'
+  | 'email_templates:write'
 
-const permissionAliases: Record<AdminPermission, string[]> = {
-  'dashboard:read': ['dashboard:read'],
-  'products:read': ['product:read', 'product read', 'products:read'],
-  'products:write': ['product:update', 'product:create', 'product:delete', 'products:write'],
-  'categories:read': ['category:read', 'category read', 'categories:read'],
-  'categories:write': ['category:update', 'category:create', 'category:delete', 'categories:write'],
-  'orders:read': ['order:read', 'orders:read'],
-  'users:read': ['user:read', 'users:read'],
-  'users:write': ['user:create', 'user:update', 'user:delete', 'users:write'],
-  'coupons:read': ['coupon:read', 'coupons:read'],
-  'coupons:write': ['coupon:update', 'coupon:create', 'coupon:delete', 'coupons:write'],
-  'blogs:read': ['blog:read', 'blogs:read'],
-  'blogs:write': ['blog:update', 'blog:create', 'blog:delete', 'blogs:write'],
-  'roles:read': ['role:read', 'roles:read'],
-  'roles:write': ['role:create', 'role:update', 'role:delete', 'roles:write'],
-  'settings:read': ['settings:read'],
+/**
+ * Backend permission strings are `resource:action`, where action is one of
+ * read | create | update | delete (e.g. "products:create"). The portal models
+ * access as `resource:read` / `resource:write`:
+ *   - read  → satisfied by `<resource>:read`
+ *   - write → satisfied by ANY of create / update / delete (or a literal :write)
+ *
+ * `RESOURCE_ALIASES` maps the portal's resource key to the spelling(s) the
+ * backend may use, tolerating singular/plural drift (e.g. products vs product).
+ */
+const RESOURCE_ALIASES: Record<string, string[]> = {
+  dashboard: ['dashboard'],
+  products: ['products', 'product'],
+  categories: ['categories', 'category'],
+  orders: ['orders', 'order'],
+  delivery: ['delivery'],
+  users: ['users', 'user'],
+  coupons: ['coupons', 'coupon'],
+  blogs: ['blogs', 'blog'],
+  roles: ['roles', 'role'],
+  settings: ['settings'],
+  email_templates: ['email_templates', 'email_template'],
 }
 
-export function hasPermission(user: User | undefined, permissions: string[] | null, needed: AdminPermission) {
+const WRITE_ACTIONS = ['write', 'create', 'update', 'delete']
+const READ_ACTIONS = ['read']
+
+export function hasPermission(user: CurrentUser | undefined, permissions: string[] | null, needed: AdminPermission) {
   if (!user) {
     return false
   }
 
-  if (user.is_admin) {
+  // Only super admins bypass all checks. NOTE: every portal user has
+  // is_admin === true (this is the admin console), so is_admin must NOT grant a
+  // bypass — otherwise permission filtering is defeated for everyone.
+  if (user.is_superuser) {
     return true
   }
 
+  // No permissions resolved (not yet loaded, or none granted) → deny.
+  // The permission list now comes directly from /auth/me; a missing list is
+  // never an implicit grant.
   if (permissions === null) {
-    return true
+    return false
   }
 
-  const normalizedUserPermissions = permissions.map((permission) => permission.toLowerCase())
-  const aliases = permissionAliases[needed]
+  const granted = new Set(permissions.map((permission) => permission.toLowerCase()))
 
-  return aliases.some((alias) => normalizedUserPermissions.includes(alias.toLowerCase()))
+  const [resourceKey, action] = needed.split(':')
+  const resources = RESOURCE_ALIASES[resourceKey] ?? [resourceKey]
+  const actions = action === 'write' ? WRITE_ACTIONS : READ_ACTIONS
+
+  return resources.some((resource) => actions.some((act) => granted.has(`${resource}:${act}`)))
 }

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react'
-import { Archive, Eye, EyeOff, LayoutDashboard, Package, Pencil, Plus, ReceiptText, Settings, Shield, SquareStack, TicketPercent, Trash2, Users } from 'lucide-react'
+import { Archive, Eye, EyeOff, LayoutDashboard, Mail, Package, Pencil, Plus, ReceiptText, Settings, Shield, SquareStack, TicketPercent, Trash2, Users } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { ConfirmDialog } from '../../../shared/components/ConfirmDialog'
 import { DataTable } from '../../../shared/components/DataTable'
@@ -24,6 +24,7 @@ const resourceMeta: Record<string, { icon: LucideIcon; label: string; color: str
   role: { icon: Shield, label: 'Roles', color: '#ec4899' },
   coupon: { icon: TicketPercent, label: 'Coupons', color: '#14b8a6' },
   blog: { icon: Archive, label: 'Blogs', color: '#f97316' },
+  email_template: { icon: Mail, label: 'Email Templates', color: '#0ea5e9' },
   settings: { icon: Settings, label: 'Settings', color: '#64748b' },
 }
 

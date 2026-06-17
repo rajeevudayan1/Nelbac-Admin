@@ -81,6 +81,9 @@ export function BlogListPage() {
 
           return (
             <div className="table-actions">
+              <Link to={`/blogs/${item.id}/edit`} className="ghost-btn">
+                Edit
+              </Link>
               {item.status === 'published' ? (
                 <button
                   type="button"

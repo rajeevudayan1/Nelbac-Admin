@@ -1,11 +1,6 @@
 import { apiClient } from '../http/client'
 import type { PaginatedResponse, Role, RoleWithPermissions } from '../../shared/types/api'
 
-export async function getRolePermissions(roleId: number) {
-  const { data } = await apiClient.get<string[]>(`/api/v1/roles/${roleId}/permissions`)
-  return data
-}
-
 interface ListRolesParams {
   page?: number
   page_size?: number

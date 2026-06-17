@@ -1,27 +1,21 @@
 import { useQuery } from '@tanstack/react-query'
-import { getMyProfile } from '../../services/api/auth.api'
-import { getRolePermissions } from '../../services/api/roles.api'
+import { getCurrentUser } from '../../services/api/auth.api'
 import type { AdminPermission } from '../auth/accessControl'
 import { hasPermission } from '../auth/accessControl'
 
 export function useAccessControl() {
-  const profileQuery = useQuery({
+  const meQuery = useQuery({
     queryKey: ['me'],
-    queryFn: getMyProfile,
+    queryFn: getCurrentUser,
   })
 
-  const permissionsQuery = useQuery({
-    queryKey: ['role-permissions', profileQuery.data?.role_id],
-    queryFn: () => getRolePermissions(profileQuery.data!.role_id as number),
-    enabled: Boolean(profileQuery.data?.role_id),
-  })
-
-  const permissions = permissionsQuery.isError ? null : (permissionsQuery.data ?? null)
+  const user = meQuery.data
+  const permissions = user?.permissions ?? null
 
   return {
-    user: profileQuery.data,
+    user,
     permissions,
-    isLoading: profileQuery.isLoading || permissionsQuery.isLoading,
-    canAccess: (permission: AdminPermission) => hasPermission(profileQuery.data, permissions, permission),
+    isLoading: meQuery.isLoading,
+    canAccess: (permission: AdminPermission) => hasPermission(user, permissions, permission),
   }
 }

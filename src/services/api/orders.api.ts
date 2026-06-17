@@ -1,4 +1,4 @@
-import type { Order, OrderStats, PaginatedResponse } from '../../shared/types/api'
+import type { AdminOrderCreatePayload, Order, OrderStats, PaginatedResponse } from '../../shared/types/api'
 import { apiClient } from '../http/client'
 
 interface ListOrdersParams {
@@ -14,5 +14,10 @@ export async function listAdminOrders(params: ListOrdersParams = {}) {
 
 export async function getOrderStats() {
   const { data } = await apiClient.get<OrderStats>('/api/v1/orders/admin/stats')
+  return data
+}
+
+export async function createAdminOrder(payload: AdminOrderCreatePayload) {
+  const { data } = await apiClient.post<Order>('/api/v1/orders/admin', payload)
   return data
 }
