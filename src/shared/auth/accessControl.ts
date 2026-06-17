@@ -8,6 +8,8 @@ export type AdminPermission =
   | 'categories:write'
   | 'orders:read'
   | 'orders:write'
+  | 'delivery:read'
+  | 'delivery:write'
   | 'users:read'
   | 'users:write'
   | 'coupons:read'
@@ -35,6 +37,7 @@ const RESOURCE_ALIASES: Record<string, string[]> = {
   products: ['products', 'product'],
   categories: ['categories', 'category'],
   orders: ['orders', 'order'],
+  delivery: ['delivery'],
   users: ['users', 'user'],
   coupons: ['coupons', 'coupon'],
   blogs: ['blogs', 'blog'],

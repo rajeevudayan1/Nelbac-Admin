@@ -14,6 +14,7 @@ import { CouponsPage } from '../features/coupons/pages/CouponsPage'
 import { DashboardPage } from '../features/dashboard/pages/DashboardPage'
 import { OrdersPage } from '../features/orders/pages/OrdersPage'
 import { CreateOrderPage } from '../features/orders/pages/CreateOrderPage'
+import { DeliveryPage } from '../features/delivery/pages/DeliveryPage'
 import { ProductCreatePage, ProductEditPage } from '../features/products/pages/ProductFormPage'
 import { ProductsPage } from '../features/products/pages/ProductsPage.tsx'
 import { SettingsPage } from '../features/settings/pages/SettingsPage'
@@ -72,6 +73,7 @@ export const appRouter = createBrowserRouter([
           { path: '/categories', element: <RequirePermission permission="categories:read"><CategoriesPage /></RequirePermission> },
           { path: '/orders', element: <RequirePermission permission="orders:read"><OrdersPage /></RequirePermission> },
           { path: '/orders/create', element: <RequirePermission permission="orders:write"><CreateOrderPage /></RequirePermission> },
+          { path: '/delivery', element: <RequirePermission permission="delivery:read"><DeliveryPage /></RequirePermission> },
           { path: '/users', element: <RequirePermission permission="users:read"><UsersPage /></RequirePermission> },
           { path: '/customers', element: <RequirePermission permission="users:read"><CustomersPage /></RequirePermission> },
           { path: '/coupons', element: <RequirePermission permission="coupons:read"><CouponsPage /></RequirePermission> },

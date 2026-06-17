@@ -212,6 +212,40 @@ export interface Coupon {
   created_at: string
 }
 
+export interface DeliveryPincode {
+  id: number
+  pincode: string
+  city: string
+  state: string
+  country: string
+  region?: string | null
+  is_active: boolean
+  is_cod_available: boolean
+  estimated_delivery_days: number
+  delivery_charge: number
+  free_delivery_threshold?: number | null
+  notes?: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface DeliveryPincodeCreatePayload {
+  pincode: string
+  city: string
+  state: string
+  country?: string
+  region?: string | null
+  is_active?: boolean
+  is_cod_available?: boolean
+  estimated_delivery_days?: number
+  delivery_charge?: number
+  free_delivery_threshold?: number | null
+  notes?: string | null
+}
+
+// pincode itself cannot be changed on update
+export type DeliveryPincodeUpdatePayload = Partial<Omit<DeliveryPincodeCreatePayload, 'pincode'>>
+
 export interface EmailTemplate {
   id: number
   template_key: string
